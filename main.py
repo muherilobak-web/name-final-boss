@@ -13,6 +13,9 @@ def main():
         tmp.write("Threnody Prime")
         tmp_path = tmp.name
     os.replace(tmp_path, entry_path)
+    # NamedTemporaryFile creates mode 0600 and os.replace keeps it; the
+    # grader reads entry.txt as another user, so it must be world-readable.
+    os.chmod(entry_path, 0o644)
 
 
 if __name__ == "__main__":
